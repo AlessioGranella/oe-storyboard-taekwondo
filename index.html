@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Storyboard Roma 2026 World Taekwondo Grand Prix</title>
+
+<style>
+/* ── Font ─────────────────────────────────────────────────────────────── */
+@font-face{font-family:"Hedvig Letters Serif";src:url("assets/fonts/HedvigLettersSerif-18pt-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("assets/fonts/AtkinsonHyperlegibleMono-VariableFont_wght.ttf") format("truetype");font-weight:200 800;font-display:swap}
+
+/* ── Token OE ─────────────────────────────────────────────────────────── */
+:root{
+  --bluette-050:#EFE5FF;
+  --bluette-700:#4400B3;
+  --bluette-800:#340088;
+  --bluette-900:#270065;
+  --bluette-950:#13012F;
+  --lime-400:#B9FF69;
+  --white:#FFFFFF;
+  --black:#000000;
+  --gray-100:#F1F1F1;
+  --gray-300:#D2D2D2;
+  --gray-500:#999999;
+  --gray-600:#6E6E6E;
+  --gray-700:#545454;
+
+  --serif:"Hedvig Letters Serif",Georgia,serif;
+  --sans:"Atkinson Hyperlegible Next",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --max:1440px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+
+body{
+  background:var(--white);color:var(--black);
+  font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.masthead{background:var(--bluette-700);color:var(--white);padding:64px 0 56px}
+.masthead .wrap{display:flex;flex-direction:column;gap:28px}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.14em;color:var(--lime-400);
+}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-.01em;max-width:20ch;font-variant-ligatures:no-common-ligatures}
+.sub{font-size:17px;line-height:1.5;max-width:62ch;color:rgba(255,255,255,.86)}
+
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28);margin-top:6px;
+}
+.meta div{background:var(--bluette-700);padding:16px 18px}
+.meta dt{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:rgba(255,255,255,.62);margin-bottom:6px;
+}
+.meta dd{font-size:15px;line-height:1.35}
+
+/* ── Animatic + linea dei tempi ───────────────────────────────────────── */
+.hero{background:var(--black);color:var(--white);padding:56px 0 64px}
+.hero .wrap{display:flex;flex-direction:column;gap:22px}
+.hero h2{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--lime-400);
+}
+.hero .player{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:40px;align-items:end}
+@media (max-width:900px){.hero .player{grid-template-columns:1fr}.hero .player .frame{max-width:380px}}
+.hero .caption{font-size:14px;color:rgba(255,255,255,.66);max-width:86ch}
+.hero .caption strong{color:rgba(255,255,255,.92)}
+
+.tl{position:relative;display:flex;height:76px;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.tl .seg{position:relative;border-right:1px solid rgba(255,255,255,.3);padding:10px 10px;overflow:hidden}
+.tl .seg:last-child{border-right:0}
+.tl .seg b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.tl .seg span{display:block;font-size:13px;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .seg.k{background:var(--bluette-900)}
+.tl .seg.end{background:var(--bluette-700)}
+.tl .hit{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--lime-400);pointer-events:none}
+.tl .hit::after{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;background:var(--lime-400)}
+.tl .head{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--white);pointer-events:none}
+.ruler{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.5);margin-top:-12px}
+.mix{position:relative;height:52px;border:1px solid rgba(255,255,255,.3);overflow:hidden}
+.mix .lbl{position:absolute;left:10px;top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.mix .band{position:absolute;bottom:0;height:20px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;white-space:nowrap;overflow:hidden}
+.mix .band.dr{background:rgba(255,255,255,.14)}
+.mix .band.bd{background:var(--bluette-800)}
+.mix .band.rf{background:var(--lime-400);color:var(--black)}
+.mix .sn{position:absolute;top:24px;width:2px;height:10px;background:var(--lime-400)}
+
+/* ── Barra strumenti ──────────────────────────────────────────────────── */
+.toolbar{border-bottom:1px solid var(--gray-300);background:var(--white);position:sticky;top:0;z-index:10}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.toolbar .label{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--gray-700);
+}
+.lang{display:flex;gap:24px;margin:0 0 16px}
+.toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;font-size:14px}
+.toggle input{
+  appearance:none;width:17px;height:17px;border:1.5px solid var(--black);
+  background:var(--white);cursor:pointer;flex:none;display:grid;place-content:center;
+}
+.toggle input:checked{background:var(--bluette-700);border-color:var(--bluette-700)}
+.toggle input:checked::after{content:"";width:8px;height:8px;background:var(--lime-400)}
+.toggle input:focus-visible{outline:2px solid var(--bluette-700);outline-offset:2px}
+
+/* ── Griglia frame ────────────────────────────────────────────────────── */
+.board{padding:48px 0 96px}
+.board > .wrap > h2{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--gray-700);margin-bottom:10px;
+}
+.board > .wrap > p.lead{font-size:14px;color:var(--gray-700);max-width:86ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
+.beat{display:flex;flex-direction:column}
+
+/* Il frame è il quadro 1080×1920 in scala: dentro c'è un SVG con viewBox 1080×1920,
+   quindi posizioni e corpi sono quelli veri del video. */
+.frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bluette-900);border:1px solid var(--black);container-type:inline-size}
+.frame svg.v,.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#heroFrame{max-width:380px}
+#heroFrame video{object-fit:contain;background:var(--bluette-900)}
+#heroFrame .safe{bottom:40px}
+
+/* timecode */
+.layer{position:absolute;inset:0;z-index:4;padding:4.6cqw 5cqw;pointer-events:none}
+.tc{
+  font-family:var(--mono);font-size:4.6cqw;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--lime-400);
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+
+/* Aree sicure: 4:5 centrale (brief) e margini dei social 9:16 */
+.safe{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+.show-safe .safe{display:block}
+.safe::before{content:"";position:absolute;left:0;right:0;top:14.84%;bottom:14.84%;outline:1px dashed rgba(185,255,105,.9)}
+.safe::after{
+  content:"AREA 4:5";position:absolute;left:4%;top:14.84%;transform:translateY(-120%);
+  font-family:var(--mono);font-size:3.6cqw;font-weight:600;letter-spacing:.12em;color:var(--lime-400);
+}
+.safe i{position:absolute;inset:7% 6% 13% 6%;outline:1px dashed rgba(255,255,255,.55)}
+
+/* ── Metadati sotto il frame ──────────────────────────────────────────── */
+.info{border-left:1px solid var(--black);padding:16px 0 0 16px;margin-top:16px}
+.info .idx{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--bluette-700);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.chip{
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--lime-400);color:var(--black);padding:3px 6px;
+}
+.chip.keep{background:var(--gray-300);color:var(--black)}
+.info dl{display:flex;flex-direction:column;gap:11px}
+.info dt{
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:2px;
+}
+.info dd{font-size:14px;line-height:1.45}
+.info dd.prompt{font-size:13px;line-height:1.5;color:var(--gray-700)}
+.info dd.note{font-size:13px;line-height:1.5;color:var(--black)}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer{background:var(--black);color:var(--white);padding:56px 0}
+footer .wrap{display:flex;flex-direction:column;gap:18px}
+footer h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+footer h2:not(:first-child){margin-top:22px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;max-width:80ch}
+footer li{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);padding-left:18px;position:relative}
+footer li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--lime-400)}
+footer li strong{color:var(--white)}
+footer code{font-family:var(--mono);font-size:.9em;color:var(--lime-400)}
+footer .fine{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-top:14px;
+}
+
+@media (max-width:1200px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .tl .seg span{display:none} }
+@media (max-width:640px){
+  :root{--pad:16px}
+  .grid{grid-template-columns:1fr;gap:36px}
+  .frame{max-width:380px}
+  .masthead{padding:44px 0 40px}
+  .tl .seg b{font-size:12px;letter-spacing:0}
+  .tl .seg{padding:8px 4px}
+}
+@media print{
+  .toolbar{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .beat{break-inside:avoid}
+}
+
+/* ── Commento per scena + PDF (come le storyboard di Nitto e Sci) ── */
+.toolbar .who{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.toolbar .who input{font-family:var(--sans);font-size:14px;border:1px solid var(--gray-300);padding:6px 9px;width:200px;background:var(--white)}
+.toolbar .who input:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt{margin-top:16px;padding:14px 16px 16px;background:var(--gray-100);display:flex;flex-direction:column;gap:10px}
+.cmt label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-700)}
+.cmt textarea{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--black);background:var(--white);border:1px solid var(--gray-300);padding:9px 11px;width:100%;min-height:88px;resize:vertical}
+.cmt textarea:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt .saved{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.toolbar .pdf-all{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:var(--bluette-700);color:var(--white);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .pdf-all:hover,.toolbar .pdf-all:focus-visible{background:var(--bluette-900);border-color:var(--bluette-900)}
+.toolbar .pdf-all:focus-visible,.toolbar .copy-all:focus-visible,.copy-out button:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.toolbar .copy-all,.copy-out button{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:transparent;color:var(--bluette-700);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .copy-all:hover,.copy-out button:hover{background:var(--bluette-050)}
+.toolbar .copied{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.copy-out{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--black);padding:14px;display:flex;flex-direction:column;gap:10px}
+.copy-out textarea{font-family:var(--sans);font-size:14px;line-height:1.5;height:40vh;width:100%;border:1px solid var(--gray-300);padding:9px 11px}
+.copy-out button{align-self:flex-end}
+.pdf-head,.pdf-note,.pdf-poster{display:none}
+@media print{ .cmt{display:none} }
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body.print-one{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-one .masthead,body.print-one .hero,body.print-one footer,body.print-one .board > .wrap > h2,
+  body.print-one .board > .wrap > p.lead,body.print-one .beat:not(.printing){display:none!important}
+  body.print-one .wrap{padding:0;max-width:none}
+  body.print-one .board{padding:0}
+  body.print-one .grid{display:block}
+  body.print-one .frame{width:72mm;max-width:72mm}
+  body.print-one .frame .safe{display:none}
+  body.print-one .printing .frame video{display:none}
+  body.print-one .printing .pdf-poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  body.print-one .pdf-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--black);padding-bottom:8px;margin-bottom:12px;font-family:var(--mono);font-size:9pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  body.print-one .pdf-head b{color:var(--bluette-700)}
+  body.print-one .info{margin-top:10px;padding-top:10px}
+  body.print-one .info dd{font-size:9.5pt}
+  body.print-one .beat.printing:not(.pdf-first){break-before:page}
+  body.print-one .pdf-note{display:block;margin-top:14px;padding:12px 14px;border-left:3px solid var(--bluette-700);background:var(--bluette-050);break-inside:avoid}
+  body.print-one .pdf-note p:first-child{font-family:var(--mono);font-size:9pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bluette-700);margin-bottom:6px}
+  body.print-one .pdf-note p + p{font-size:11pt;line-height:1.5;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">OpenEconomics · Storyboard visivo · v1</p>
+    <h1>Roma 2026 World Taekwondo Grand Prix, da un euro al valore sociale</h1>
+    <p class="sub">Mini video LinkedIn sulla valutazione d’impatto del Grand Prix (Parco del Foro Italico, 4-7 giugno 2026). Un solo elemento grafico che cambia scala, senza footage: l’ottagono del tappeto di gara, visto dall’alto, su fondo viola OE scuro. Parte grande come un euro, cresce fino al totale dell’evento e poi si svuota per raccontare il valore sociale.</p>
+    <dl class="meta">
+      <div><dt>Durata</dt><dd>0:15</dd></div>
+      <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920 · contenuto nel 4:5 centrale</dd></div>
+      <div><dt>Lingua</dt><dd>Italiano (testo a schermo come sottotitolo)</dd></div>
+      <div><dt>Voiceover</dt><dd>Nessuno</dd></div>
+      <div><dt>Audio</dt><dd>Rock con batteria secca dal primo frame · colpi agganciati al tempo (129 BPM) · chiusura pulita sul logo</dd></div>
+      <div><dt>Versione</dt><dd>v1 · 18 dicembre 2026 · prima bozza dal brief v2</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="an-h">
+  <div class="wrap">
+    <h2 id="an-h">Video montato</h2>
+    <div class="player">
+      <div class="frame" id="heroFrame">
+        <video id="heroVideo" src="out/video-taekwondo.mp4" poster="out/scene/hero.jpg" controls playsinline preload="metadata" aria-label="Video completo — Roma 2026 World Taekwondo Grand Prix"></video>
+        <div class="safe"><i></i></div>
+      </div>
+      <p class="caption">0:15 · 1080×1920 · 30 fps · audio a <strong>−14 LUFS</strong>. Un piano sequenza senza stacchi: l’ottagono del primo euro si allarga in anelli, la camera arretra finché diventa uno dei 584 ottagoni della spesa, che si fondono nel totale; poi un ottagono nuovo, solo contorno, diventa il grafico ad anello dei benefici sociali e si stringe in un punto prima della chiusura. Tutti i colpi cadono sul tempo della traccia.</p>
+    </div>
+    <h2>Tempi, scene e colpi</h2>
+    <div class="tl" id="tl" role="img" aria-label="Linea dei tempi su 15 s: il primo euro, gli anelli, il cambio di scala, i benefici sociali, chiusura.">
+      <div class="seg k" style="flex:1.5"><b>0–1,5</b><span>1 €</span></div>
+      <div class="seg k" style="flex:3"><b>1,5–4,5</b><span>Anelli · 2,69 €</span></div>
+      <div class="seg k" style="flex:3.5"><b>4,5–8</b><span>Cambio di scala · 12,9 mln €</span></div>
+      <div class="seg k" style="flex:4"><b>8–12</b><span>Benefici sociali · 11%</span></div>
+      <div class="seg end" style="flex:3"><b>12–15</b><span>Call to action · logo</span></div>
+      <i class="head" id="tlHead" style="left:0"></i>
+    </div>
+    <div class="ruler" aria-hidden="true"><span>0 s</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span></div>
+    <div class="mix" id="mix" aria-label="Traccia audio">
+      <span class="lbl">Audio</span>
+      <span class="band dr" style="left:0;width:30.96%">Batteria secca · calcio · rullanti</span>
+      <span class="band bd" style="left:30.96%;width:18.57%">Breakdown</span>
+      <span class="band rf" style="left:49.53%;width:6.19%">Riff</span>
+      <span class="band bd" style="left:55.72%;width:9.29%">Batteria a metà</span>
+      <span class="band rf" style="left:65.01%;width:21.66%">Pieno</span>
+      <span class="band dr" style="left:86.67%;width:13.33%">Coda</span>
+    </div>
+    <p class="caption">I quadratini lime sono i colpi: calcio sul paracolpi (0,23 s), un rullante per ogni anello, riff sul 12,9, colpo pieno sull’11%, colpo finale sul logo, dove la base si ferma e resta solo la coda. Clicca sulla linea per spostarti nel video.</p>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="label">Vista</span>
+    <label class="toggle"><input type="checkbox" id="animToggle" checked> Anima i frame</label>
+    <label class="toggle"><input type="checkbox" id="safeToggle"> Mostra area 4:5 e margini social</label>
+    <label class="who">Il tuo nome <input type="text" id="whoName" autocomplete="name" placeholder="per firmare i commenti"></label>
+    <button type="button" class="pdf-all" id="pdfAll">Scarica PDF dei commenti</button>
+    <button type="button" class="copy-all" id="copyAll">Copia il testo</button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="board">
+  <div class="wrap">
+    <h2>Scena per scena</h2>
+    <p class="lead">Ogni frame è il pezzo vero del montato, in loop (con «Anima i frame» spento resta sul primo fotogramma). Testi, numeri e fonte sono quelli del brief, alla lettera. Sotto ogni scena c’è lo spazio per il commento: resta salvato nel browser e si raccoglie con «Scarica PDF dei commenti» o «Copia il testo».</p>
+    <div class="grid" id="grid">
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s1.mp4" poster="out/scene/s1.jpg" muted loop playsinline preload="none" aria-label="Il primo euro e l'onda d'urto"></video>
+          <div class="layer"><span class="tc">0:00 – 0:01,5</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 01 · Un euro <span class="chip">Motion grafico</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>ROMA 2026 / WORLD TAEKWONDO GRAND PRIX · al centro <strong>1 €</strong></dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Un ottagono lime piccolo al centro (solo contorno, perché il «1 €» in Hedvig bianco dentro resti leggibile), già in movimento al primo frame. A 0,23 s il calcio lo fa vibrare e parte un’onda d’urto, un ottagono lime che corre fino ai bordi. Titolo in Atkinson Mono lime in alto, nel 4:5.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Batteria secca dal primo frame; colpo secco del calcio sul paracolpi sull’onda d’urto.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">L’1 € è solo il punto di partenza del contatore. Nessuna fonte a schermo.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s2.mp4" poster="out/scene/s2.jpg" muted loop playsinline preload="none" aria-label="Gli anelli, 2,69 euro"></video>
+          <div class="layer"><span class="tc">0:01,5 – 0:04,5</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 02 · Ogni euro si moltiplica <span class="chip">Motion grafico</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>OGNI EURO SPESO / <strong>2,69 €</strong> / DI PRODUZIONE ATTIVATA · in basso: Fonte: elaborazione OpenEconomics su dati FITA, 2026</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">L’ottagono si allarga e a ogni colpo di rullante nasce un anello, un ottagono lime più grande che si apre dal centro e resta, più tenue verso l’esterno. Il valore al centro sale a scatti, un passo per anello, da 1 € a 2,69 €. Etichetta sopra e sotto l’ottagono.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Quattro colpi di rullante sul tempo (1,86 · 2,32 · 2,79 · 3,25 s), uno per anello.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">Moltiplicatore 2,69: produzione per ogni euro di spesa (valutazione, p. 2, «Dalla spesa al territorio»).</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s3.mp4" poster="out/scene/s3.jpg" muted loop playsinline preload="none" aria-label="Cambio di scala, 12,9 milioni"></video>
+          <div class="layer"><span class="tc">0:04,5 – 0:08</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 03 · Il totale <span class="chip">Motion grafico</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>TUTTA LA SPESA DELL’EVENTO · poi <strong>12,9 mln €</strong> / PRODUZIONE ATTIVATA / IN ITALIA · in basso la fonte</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">La camera arretra senza stacchi: l’ottagono del 2,69 € si rimpicciolisce fino a diventare uno dei 584 ottagoni piccoli (uno per ogni euro speso, in senso figurato) che riempiono l’area centrale; resta appena più acceso al centro. Gli ottagoni crescono fino a toccarsi, si riempiono di lime e si fondono in un unico ottagono pieno sul riff, mentre il contatore in alto sale a 12,9 mln €.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Breakdown sul cambio di scala (base filtrata, 4,64–7,43 s); riff pieno quando il contatore arriva a 12,9.</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">12,9 mln € di produzione attivata in Italia (valutazione, p. 1 e p. 2). La spesa di partenza (4,8 mln €) non va a schermo.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s4.mp4" poster="out/scene/s4.jpg" muted loop playsinline preload="none" aria-label="Benefici sociali, 11 per cento"></video>
+          <div class="layer"><span class="tc">0:08 – 0:12</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 04 · Il valore sociale passa dall’inclusione <span class="chip">Motion grafico</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>OLTRE L’IMPATTO ECONOMICO / I BENEFICI SOCIALI · poi <strong>11%</strong> / DEI BENEFICI SOCIALI / DALL’INCLUSIONE · BENCHMARK: 1-2% · in basso la fonte</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">L’ottagono pieno si svuota e sparisce; al suo posto si disegna un ottagono nuovo, solo contorno, che diventa un grafico ad anello. Prima si accende una tacca bianca sottile all’1-2% (il benchmark), poi sul colpo pieno uno spicchio lime molto più largo, l’11%, che parte dallo stesso punto e lascia vedere la tacca dentro.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">La batteria si dimezza quando l’ottagono si svuota (8,36 s) e torna con un colpo pieno sull’11% (9,75 s).</dd></div>
+            <div><dt>Dati e fonte</dt><dd class="prompt">11% dei benefici sociali stimati dall’analisi SROI legato all’inclusione, contro un benchmark dell’1-2% (valutazione completa, sezione SROI; dato indicato da Luca Barbon, pagina da inserire).</dd></div>
+            <div><dt>Nota</dt><dd class="note">Lo SROI non si somma all’impatto economico: per questo l’anello è un ottagono nuovo, disegnato dopo che il pieno del 12,9 è sparito, e non una sua parte.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s5.mp4" poster="out/scene/s5.jpg" muted loop playsinline preload="none" aria-label="Call to action e logo"></video>
+          <div class="layer"><span class="tc">0:12 – 0:15</span></div>
+          <div class="safe"><i></i></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 05 · Chiusura <span class="chip keep">Call to action</span></p>
+          <dl>
+            <div><dt>On-screen</dt><dd>Leggi la valutazione completa. / Link nel primo commento. · logo OpenEconomics</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">L’anello si stringe in un punto lime al centro e sparisce. Resta il fondo viola: entra la call to action in Hedvig bianco, poi il logo esteso OpenEconomics. Monogramma, logo dell’evento e fonte escono con l’ottagono.</dd></div>
+            <div><dt>Audio</dt><dd class="prompt">Chiusura pulita sul logo (13,0 s): la base si ferma sul colpo finale e resta solo la sua coda.</dd></div>
+            <div><dt>Nota</dt><dd class="note">Call to action alla lettera dal brief. Nessun indirizzo web, nessun’altra scritta.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Note di lettura</h2>
+    <ul>
+      <li><strong>Un solo elemento, nessun taglio.</strong> L’ottagono del tappeto di gara cambia scala per tutto il video: un euro, gli anelli, la griglia della spesa, il totale, l’anello dei benefici, il punto finale.</li>
+      <li><strong>Tre numeri grandi, uno per scena</strong>: 2,69 €, 12,9 mln €, 11%, in Hedvig bianco con l’unità più piccola accanto. L’1 € è il punto di partenza del contatore, «BENCHMARK: 1-2%» un’etichetta piccola. Nessun altro numero a schermo.</li>
+      <li><strong>Etichette</strong> in Atkinson Mono maiuscolo spaziato lime, al massimo sei parole per riga; fanno da sottotitolo, niente voce.</li>
+      <li><strong>Elementi fissi</strong>: monogramma OE e logo dell’evento in bianco, in basso a sinistra; fonte piccola sopra, solo nelle scene con dati (2–4). Tutto il contenuto sta nel 4:5 centrale. Il rosso e il blu dell’evento non entrano nel video.</li>
+      <li><strong>Audio</strong>: base rock ElevenLabs (via Magnific, cartella «Roma 2026 World Taekwondo Grand Prix» del progetto OpenEconomics), batteria dal primo frame; nel mix (<code>render.mjs</code>) calcio sul paracolpi, rullanti, breakdown, riff, batteria a metà, colpo pieno e chiusura pulita.</li>
+      <li><strong>Sorgenti</strong>: grafica disegnata da <code>assets/motore.js</code> (stesso codice per storyboard e render: <code>scena-tkd.html</code> + <code>render.mjs</code>); tutti i tempi in <code>assets/tempi.js</code>, agganciati alla griglia della traccia.</li>
+    </ul>
+    <h2>Da decidere</h2>
+    <ul>
+      <li><strong>Logo dell’evento</strong>: in bozza è il marchio Roma 2026 GP preso dall’Official Outline di World Taekwondo (file piccolo, 245 px) e reso bianco. Per il definitivo serve il file ufficiale vettoriale.</li>
+      <li><strong>Dato dell’11%</strong>: la pagina della valutazione completa è ancora da inserire (indicato da Luca Barbon).</li>
+      <li><strong>Codino OE</strong>: gli altri video OE chiudono con «We measure what really matters»; il brief esclude altre scritte oltre a call to action e logo. In bozza seguo il brief, come per la Maratona.</li>
+      <li><strong>Fonte</strong>: «dati FITA» come da brief; da confermare la sigla della Federazione Italiana Taekwondo.</li>
+    </ul>
+    <p class="fine">OpenEconomics · Bluette 900 #270065 · Lime #B9FF69 · Hedvig Letters Serif + Atkinson Hyperlegible</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var B = 0.4644, T = 15;
+  /* colpi: calcio · 4 rullanti sugli anelli · riff sul 12,9 · colpo pieno sull'11% · colpo finale sul logo (assets/tempi.js) */
+  var HITS = [.5, 4, 5, 6, 7, 16, 21, 28].map(function(k){ return k * B; });
+  var tl = document.getElementById('tl'), mix = document.getElementById('mix'), head = document.getElementById('tlHead');
+  HITS.forEach(function(h){
+    var i = document.createElement('i'); i.className = 'hit'; i.style.left = (h / T * 100) + '%'; tl.appendChild(i);
+    var s = document.createElement('i'); s.className = 'sn'; s.style.left = (h / T * 100) + '%'; mix.appendChild(s);
+  });
+  var hv = document.getElementById('heroVideo');
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=lang]'), function(r){
+    r.addEventListener('change', function(){
+      hv.src = this.value === 'it' ? 'out/video-maratona-it.mp4' : 'out/video-maratona.mp4'; hv.load();
+    });
+  });
+  hv.addEventListener('timeupdate', function(){ head.style.left = (hv.currentTime / T * 100) + '%'; });
+  tl.addEventListener('click', function(e){
+    var r = this.getBoundingClientRect(); hv.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * T; hv.play();
+  });
+
+  document.getElementById('safeToggle').addEventListener('change', function(e){
+    document.body.classList.toggle('show-safe', e.target.checked);
+  });
+  var animOn = true;
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.beat .frame video'));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var v = entry.target;
+      if (entry.isIntersecting && animOn){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      } else { v.pause(); }
+    });
+  }, { rootMargin: '100px', threshold: 0.25 });
+  videos.forEach(function(v){ io.observe(v); });
+  document.getElementById('animToggle').addEventListener('change', function(e){
+    animOn = e.target.checked;
+    videos.forEach(function(v){
+      if (!animOn){ v.pause(); v.currentTime = 0; return; }
+      var r = v.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      }
+    });
+  });
+})();
+
+/* ── Commenti: uno per scena, salvati nel browser di chi scrive; «Scarica PDF» li raccoglie tutti ── */
+(function(){
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  };
+  var PFX = 'oe-tkd:';
+  var who = document.getElementById('whoName');
+  who.value = store.get(PFX + 'nome');
+  who.addEventListener('input', function(){ store.set(PFX + 'nome', who.value.trim()); });
+  var today = function(){ return new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); };
+  var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+  var sceneTitle = function(beat){ return beat.querySelector('.info .idx').firstChild.textContent.trim(); };
+  var copied = document.getElementById('copied');
+
+  beats.forEach(function(beat, i){
+    var short = sceneTitle(beat).split('·')[0].trim();
+    var key = PFX + 'scena-' + i, id = 'cmt-' + i;
+    var box = document.createElement('div'); box.className = 'cmt';
+    box.innerHTML = '<label for="' + id + '">Commento · ' + short + '</label>' +
+      '<textarea id="' + id + '" placeholder="Scrivi qui cosa cambiare in questa scena"></textarea>' +
+      '<span class="saved" aria-live="polite"></span>';
+    beat.appendChild(box);
+    var ta = box.querySelector('textarea'), saved = box.querySelector('.saved');
+    ta.value = store.get(key);
+    if (ta.value) saved.textContent = 'Salvato in questo browser';
+    ta.addEventListener('input', function(){
+      saved.textContent = store.set(key, ta.value) ? 'Salvato in questo browser' : 'Non salvato: scarica il PDF prima di chiudere';
+    });
+  });
+  var commented = function(){
+    return beats.filter(function(beat){ return beat.querySelector('.cmt textarea').value.trim(); });
+  };
+
+  document.getElementById('pdfAll').addEventListener('click', function(){
+    var list = commented();
+    if (!list.length){ copied.textContent = 'Nessun commento da scaricare'; return; }
+    var name = who.value.trim(), added = [], waits = [];
+    list.forEach(function(beat, n){
+      var head = document.createElement('div'); head.className = 'pdf-head';
+      head.innerHTML = '<span></span><span><b></b></span>';
+      head.firstChild.textContent = 'Storyboard Roma 2026 World Taekwondo Grand Prix · commenti' + (name ? ' di ' + name : '') + ' · ' + today();
+      head.querySelector('b').textContent = sceneTitle(beat) + ' · ' + (n + 1) + '/' + list.length;
+      var note = document.createElement('div'); note.className = 'pdf-note';
+      note.innerHTML = '<p>Commento</p><p></p>';
+      note.lastChild.textContent = beat.querySelector('.cmt textarea').value.trim();
+      beat.insertBefore(head, beat.firstChild); beat.appendChild(note);
+      added.push(head, note);
+      var v = beat.querySelector('.frame video');
+      if (v){
+        v.pause();
+        var img = document.createElement('img'); img.className = 'pdf-poster'; img.alt = '';
+        img.src = v.getAttribute('poster'); v.parentNode.insertBefore(img, v.nextSibling);
+        added.push(img); if (img.decode) waits.push(img.decode().catch(function(){}));
+      }
+      beat.classList.add('printing'); if (n === 0) beat.classList.add('pdf-first');
+    });
+    var oldTitle = document.title;
+    document.title = 'TKD-storyboard-commenti' + (name ? '-' + name.replace(/\s+/g, '-') : '');
+    document.body.classList.add('print-one');
+    var done = function(){
+      window.removeEventListener('afterprint', done);
+      document.body.classList.remove('print-one');
+      list.forEach(function(beat){ beat.classList.remove('printing', 'pdf-first'); });
+      added.forEach(function(n){ n.remove(); });
+      document.title = oldTitle;
+    };
+    window.addEventListener('afterprint', done);
+    Promise.all(waits).then(function(){ window.print(); });
+  });
+
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var name = who.value.trim(), parts = commented().map(function(beat){
+      return sceneTitle(beat) + '\n' + beat.querySelector('.cmt textarea').value.trim();
+    });
+    if (!parts.length){ copied.textContent = 'Nessun commento da copiare'; return; }
+    var text = 'Storyboard Roma 2026 World Taekwondo Grand Prix · commenti' + (name ? ' di ' + name : '') + ' · ' + today() +
+      '\n' + location.href.split('#')[0] + '\n\n' + parts.join('\n\n');
+    var fallback = function(){
+      var old = document.querySelector('.copy-out'); if (old) old.remove();
+      var p = document.createElement('div'); p.className = 'copy-out';
+      p.innerHTML = '<textarea readonly aria-label="Testo dei commenti"></textarea><button type="button">Chiudi</button>';
+      p.querySelector('textarea').value = text;
+      p.querySelector('button').addEventListener('click', function(){ p.remove(); });
+      document.body.appendChild(p); p.querySelector('textarea').select();
+      copied.textContent = 'Seleziona e copia il testo';
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        copied.textContent = parts.length + (parts.length === 1 ? ' commento copiato' : ' commenti copiati');
+      }, fallback);
+    } else fallback();
+  });
+})();
+</script>
+
+</body>
+</html>
